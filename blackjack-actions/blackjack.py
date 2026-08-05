@@ -17,11 +17,12 @@ def parse_state(text):
     hand_str, dealer_upcard, flag = [part.strip() for part in text.split("|")]
     hand = [rank.strip() for rank in hand_str.split(",")]
 
-    return ...
+    return{'hand': hand, 'dealer_upcard': dealer_upcard, 'first': flag=='first' }
 
 
 def generate_actions(state):
     raise NotImplementedError("This function is not implemented yet.")
+
 
 
 def apply_action(state, action, next_card=None):
