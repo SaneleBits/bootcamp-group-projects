@@ -40,10 +40,6 @@ def generate_actions(state):
     return actions
 
 
-def hand_results(hand, dealer_upcard, first):
-    total = hand_value(hand)
-    return{"hand": hand, "dealer_upcard": dealer_upcard, "first": first, "total":total, "busted": total > 21}
-
 def apply_action(state, action, next_card=None):
     if action is not legal:
         raise NotImplementedError("This function is not implemented yet.")
