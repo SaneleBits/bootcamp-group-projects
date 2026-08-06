@@ -52,3 +52,26 @@ def apply_action(state, action, next_card=None):
 
     if action == "hit":
         return "HIT"
+if action == "stand":
+        state["first"] = False
+        return state
+
+    elif action == "double":
+        if not state["first"]:
+            raise ValueError("Double action can only be taken on the first turn.")
+
+        if next_card is None:
+            raise ValueError("Next card must be provided for double action.")
+
+        state["hand"].append(next_card)
+        state["first"] = False
+        return state 
+
+    elif action == "surrender":
+        if not state["first"]:
+            raise ValueError("Surrender action can only be taken on the first turn.")
+
+        state["surrendered"] = True
+        state["first"] = False
+        return state
+
