@@ -45,33 +45,57 @@ def hand_results(hand, dealer_upcard, first):
     return{"hand": hand, "dealer_upcard": dealer_upcard, "first": first, "total":total, "busted": total > 21}
 
 def apply_action(state, action, next_card=None):
-    if action is not legal:
-        raise NotImplementedError("This function is not implemented yet.")
+    if action not in generate_actions(state):
+        raise ValueError("Illegal action.")
+        
     hand = state ["hand"]
     dealer_upcard = state["dealer_upcard"]
-
     if action == "hit":
-        return "HIT"
+        if next_card is None:
+            raise ValueError("Next card required for hit.")
 
-    if action == "stand":
-        state["first"] = False
-        return state
+            state["hand"].append(next_card)
+            state["first"] =False 
+
+            state["total"] = hand_value(state["hand"])
+            state["busted"] = state["total] > 21
+
+            return state
+
+    elif action == "stand":
+        state["first"] = False 
+        return state 
 
     elif action == "double":
         if not state["first"]:
-            raise ValueError("Double action can only be taken on the first turn.")
-
+            raise ValueError9 = ("Double action can only be taken on the first turn.")
         if next_card is None:
-            raise ValueError("Next card must be provided for double action.")
-
-        state["hand"].append(next_card)
-        state["first"] = False
-        return state 
-
+            raise ValueError("Next card must be provided for double action.)
+            state["hand"].append(next_card)
+            state["first"] = False
+            state["total"] = hand_value(state["hand"])
+            state["busted"] = state["total"] > 21 
+         return state
+    
     elif action == "surrender":
         if not state["first"]:
-            raise ValueError("Surrender action can only be taken on the first turn.")
+            raise ValueError["surrender action can only be taken on the first turn.")
 
-        state["surrendered"] = True
-        state["first"] = False
-        return state
+    elif action == "insurance":
+       if not state["first"] or dealer_upcard != "A":
+          raise ValueError("insurance is not allowed")
+          state["insurance"] = True
+          return state
+         
+    elif action == "split":
+      if not state(["first"] or len(hand) != 2 or hand[0] != hand[1]):
+         raise ValueError("split is not allowed.")
+         return[{
+              "hand": [hand[0]], "dealer_upcard": dealer_upcard, "first": True,
+              }
+              {
+              "hand": [hand[1]], "dealer_upcard": dealer_upacard
+              "first" True,
+              },]
+                               
+ raise ValueError("unknown action")
