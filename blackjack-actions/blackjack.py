@@ -39,5 +39,16 @@ def generate_actions(state):
             actions.append("insurance")
     return actions
 
+
+def hand_results(hand, dealer_upcard, first):
+    total = hand_value(hand)
+    return{"hand": hand, "dealer_upcard": dealer_upcard, "first": first, "total":total, "busted": total > 21}
+
 def apply_action(state, action, next_card=None):
-    raise NotImplementedError("This function is not implemented yet.")
+    if action is not legal:
+        raise NotImplementedError("This function is not implemented yet.")
+    hand = state ["hand"]
+    dealer_upcard = state["dealer_upcard"]
+
+    if action == "hit":
+        return "HIT"
