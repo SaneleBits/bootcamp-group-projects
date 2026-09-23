@@ -431,10 +431,11 @@ def play_game():
 
     text = "carrier:A1,A2,A3,A4,A5;battleship:C1,C2,C3,C4;cruiser:E1,E2,E3;submarine:G1,G2,G3;destroyer:I1,I2 | A1,C2,B7"
     # This string represents the initial game state, including ship positions and shots fired.
+
     state = parse_state(text) # This calls the parse_state function to convert the state into a dictionary
 
     validate_state(state) # This calls the validate_state function to check that the state is valid
-    parse_state(text) # This calls the parse_state function to convert the state into a dictionary
+   
     # Keep the game running until the player defeats the entire fleet.
     while True:
 
